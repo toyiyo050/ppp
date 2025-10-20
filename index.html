@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuestHub - Web3 Campaign Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .connect-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .quests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .quest-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .quest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .quest-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quest-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .quest-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .quest-description {
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .quest-rewards {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .reward-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .participants {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .quest-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .task-list {
+            margin: 1.5rem 0;
+        }
+
+        .task-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .complete-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i data-lucide="zap"></i>
+            QuestHub
+        </div>
+        <ul class="nav-links">
+            <li><a href="#campaigns">Campaigns</a></li>
+            <li><a href="#rewards">Rewards</a></li>
+            <li><a href="#leaderboard">Leaderboard</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <button class="connect-btn" onclick="connectWallet()">Connect Wallet</button>
+    </nav>
+
+    <section class="hero">
+        <h1>Discover Web3 Quests & Earn Rewards</h1>
+        <p>Complete tasks, engage with projects, and earn crypto rewards</p>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="campaigns">250+</span>
+                <span class="stat-label">Active Campaigns</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="users">50K+</span>
+                <span class="stat-label">Users</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="rewards">$2M+</span>
+                <span class="stat-label">Rewards Distributed</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterQuests('all')">All Quests</button>
+            <button class="filter-btn" onclick="filterQuests('defi')">DeFi</button>
+            <button class="filter-btn" onclick="filterQuests('nft')">NFT</button>
+            <button class="filter-btn" onclick="filterQuests('gaming')">Gaming</button>
+            <button class="filter-btn" onclick="filterQuests('social')">Social</button>
+        </div>
+
+        <div class="quests-grid" id="questsGrid"></div>
+    </div>
+
+    <div class="modal" id="questModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const quests = [
+            {
+                id: 1,
+                title: "Uniswap Trading Challenge",
+                description: "Swap tokens on Uniswap and complete trading tasks",
+                reward: "500 UNI",
+                participants: 1234,
+                category: "defi",
+                icon: "💰",
+                tags: ["DeFi", "Trading", "High Reward"],
+                tasks: [
+                    "Connect your wallet",
+                    "Make a swap on Uniswap",
+                    "Add liquidity to a pool",
+                    "Share on Twitter"
+                ]
+            },
+            {
+                id: 2,
+                title: "NFT Collection Launch",
+                description: "Participate in our exclusive NFT drop and community events",
+                reward: "1 NFT + 100 USDT",
+                participants: 856,
+                category: "nft",
+                icon: "🎨",
+                tags: ["NFT", "Art", "Community"],
+                tasks: [
+                    "Follow on Twitter",
+                    "Join Discord server",
+                    "Mint NFT",
+                    "Share collection"
+                ]
+            },
+            {
+                id: 3,
+                title: "GameFi Tournament",
+                description: "Compete in our gaming tournament and win prizes",
+                reward: "5000 GAME",
+                participants: 2341,
+                category: "gaming",
+                icon: "🎮",
+                tags: ["Gaming", "Tournament", "PvP"],
+                tasks: [
+                    "Create game account",
+                    "Play 5 matches",
+                    "Win 3 games",
+                    "Invite friends"
+                ]
+            },
+            {
+                id: 4,
+                title: "Social Media Boost",
+                description: "Help us grow our community on social platforms",
+                reward: "200 USDT",
+                participants: 3456,
+                category: "social",
+                icon: "📱",
+                tags: ["Social", "Marketing", "Easy"],
+                tasks: [
+                    "Follow all socials",
+                    "Like and retweet",
+                    "Tag 3 friends",
+                    "Create content"
+                ]
+            },
+            {
+                id: 5,
+                title: "Staking Rewards Program",
+                description: "Stake tokens and earn passive income rewards",
+                reward: "10% APY",
+                participants: 987,
+                category: "defi",
+                icon: "💎",
+                tags: ["DeFi", "Staking", "Passive Income"],
+                tasks: [
+                    "Connect wallet",
+                    "Stake minimum 100 tokens",
+                    "Lock for 30 days",
+                    "Claim rewards"
+                ]
+            },
+            {
+                id: 6,
+                title: "DAO Governance Quest",
+                description: "Participate in DAO voting and governance activities",
+                reward: "1000 GOV",
+                participants: 654,
+                category: "defi",
+                icon: "🏛️",
+                tags: ["DAO", "Governance", "Voting"],
+                tasks: [
+                    "Hold governance tokens",
+                    "Vote on proposal",
+                    "Submit suggestion",
+                    "Join forum discussion"
+                ]
+            }
+        ];
+
+        function renderQuests(filter = 'all') {
+            const grid = document.getElementById('questsGrid');
+            const filtered = filter === 'all' ? quests : quests.filter(q => q.category === filter);
+            
+            grid.innerHTML = filtered.map(quest => `
+                <div class="quest-card" onclick="openQuest(${quest.id})">
+                    <div class="quest-header">
+                        <div class="quest-icon">${quest.icon}</div>
+                        <div class="quest-title">${quest.title}</div>
+                    </div>
+                    <div class="quest-tags">
+                        ${quest.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="quest-description">${quest.description}</div>
+                    <div class="quest-rewards">
+                        <span class="reward-badge">${quest.reward}</span>
+                        <span class="participants">
+                            <i data-lucide="users" style="width: 16px; height: 16px;"></i>
+                            ${quest.participants.toLocaleString()}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function filterQuests(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderQuests(category);
+        }
+
+        function openQuest(id) {
+            const quest = quests.find(q => q.id === id);
+            const modal = document.getElementById('questModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <div class="quest-header">
+                    <div class="quest-icon" style="width: 70px; height: 70px; font-size: 2rem;">${quest.icon}</div>
+                    <div>
+                        <h2>${quest.title}</h2>
+                        <p style="opacity: 0.8;">${quest.description}</p>
+                    </div>
+                </div>
+                <div class="quest-tags" style="margin: 1.5rem 0;">
+                    ${quest.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div>
+                <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 10px; margin: 1rem 0;">
+                    <strong>Reward:</strong> ${quest.reward}
+                </div>
+                <h3 style="margin: 1.5rem 0 1rem 0;">Tasks to Complete:</h3>
+                <div class="task-list">
+                    ${quest.tasks.map((task, i) => `
+                        <div class="task-item">
+                            <span>${i + 1}. ${task}</span>
+                            <button class="complete-btn" onclick="completeTask(${i})">Complete</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('questModal').classList.remove('active');
+        }
+
+        function completeTask(taskId) {
+            alert(`Task ${taskId + 1} completed! 🎉`);
+        }
+
+        function connectWallet() {
+            alert('Wallet connection feature coming soon! 🔗');
+        }
+
+        // Initialize
+        renderQuests();
+        lucide.createIcons();
+
+        // Close modal on outside click
+        document.getElementById('questModal').addEventListener('click', (e) => {
+            if (e.target.id === 'questModal') closeModal();
+        });
+    </script>
+</body>
+</html>
